@@ -1,345 +1,201 @@
+---
+layout: default
+title: Welcome
+---
+
+<style>
+.portfolio-projects { display: grid; gap: 18px; }
+.portfolio-project { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgba(0,0,0,.06); }
+.portfolio-project-info { flex: 1; min-width: 0; }
+.portfolio-project h3 { margin: 0 0 8px; color: #18334a; }
+.portfolio-project p { margin: 0 0 12px; }
+.portfolio-project img { width: 150px; max-width: 35%; height: auto; object-fit: contain; }
+.portfolio-project a { display: inline-block; background: #333; color: #fff; padding: 7px 12px; border-radius: 6px; text-decoration: none; }
+#ai-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 10000; width: 58px; height: 58px; border: 0; border-radius: 50%; background: #0073b1; color: white; font-size: 27px; cursor: pointer; box-shadow: 0 4px 18px #0003; }
+.ai-search-fixed { position: fixed; right: 20px; bottom: 90px; width: 380px; max-width: calc(100vw - 40px); max-height: calc(100vh - 110px); overflow-y: auto; box-sizing: border-box; z-index: 9999; background: white; color: #263746; border: 1px solid #0073b1; border-radius: 14px; padding: 16px; box-shadow: 0 8px 30px #0003; }
+.ai-search-fixed[hidden] { display: none !important; }
+.ai-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ai-header h3 { margin: 0; color: #18334a; }
+#ai-close { border: 0; background: transparent; color: #333; cursor: pointer; font-size: 24px; }
+.ai-upload-btn, #ai-send { background: #0073b1; color: white; border: 0; border-radius: 7px; padding: 10px; cursor: pointer; }
+.ai-upload-btn { width: 100%; background: #218838; }
+.ai-search-label { display: block; font-weight: bold; margin: 14px 0 7px; }
+.ai-input-row { display: flex; gap: 8px; }
+.ai-search-input { flex: 1; min-width: 0; width: 100%; padding: 10px; border: 1px solid #b8c4ce; border-radius: 7px; font-size: 14px; box-sizing: border-box; }
+.ai-search-fixed button:disabled, .ai-search-input:disabled { opacity: .55; cursor: not-allowed; }
+.upload-status { font-size: 12px; margin-top: 8px; overflow-wrap: anywhere; }
+.ai-answer { display: none; margin-top: 12px; background: #f1f6fa; border-radius: 8px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 38vh; overflow-y: auto; }
+.ai-error { color: #b42318; background: #fff1f0; }
+.ai-loading { color: #005b8c; }
+.ai-note { font-size: 11px; color: #566573; margin: 9px 0 0; }
+@media (max-width: 768px) {
+  .ai-search-fixed { right: 12px; bottom: 80px; width: calc(100vw - 24px); max-width: 400px; max-height: calc(100vh - 96px); }
+  #ai-launcher { right: 12px; bottom: 12px; }
+  .portfolio-project { flex-direction: column; align-items: flex-start; }
+  .portfolio-project img { width: 100%; max-width: 100%; max-height: 180px; }
+}
+</style>
+
+<div class="portfolio-projects">
+  <article class="portfolio-project">
+    <div class="portfolio-project-info"><h3>Fine-tuned Sentiment Analysis using Distilled BERT</h3><p>Fine-tuning a pretrained NLP model for sentiment classification.</p><a href="https://github.com/saisrivatsa123/BERT">View on GitHub</a></div>
+    <img src="{{ '/assets/img/BERT.png' | relative_url }}" alt="BERT Sentiment Analysis" />
+  </article>
+  <article class="portfolio-project">
+    <div class="portfolio-project-info"><h3>Denoising Autoencoders</h3><p>Image restoration using a deep learning autoencoder.</p><a href="https://github.com/saisrivatsa123/Denoising-Auto_encoders">View on GitHub</a></div>
+    <img src="{{ '/assets/img/denoise.png' | relative_url }}" alt="Denoising Autoencoder" />
+  </article>
+  <article class="portfolio-project">
+    <div class="portfolio-project-info"><h3>LendingClub Case Study</h3><p>Machine learning for lending risk and default analysis.</p><a href="https://github.com/saisrivatsa123/LendingClubCaseStudy">View on GitHub</a></div>
+    <img src="{{ '/assets/img/Loan_image.png' | relative_url }}" alt="LendingClub Analysis" />
+  </article>
+  <article class="portfolio-project">
+    <div class="portfolio-project-info"><h3>Long Short-Term Memory (LSTM)</h3><p>Sequence modeling and forecasting with recurrent neural networks.</p><a href="https://github.com/saisrivatsa123/LSTM">View on GitHub</a></div>
+    <img src="{{ '/assets/img/LSTM.png' | relative_url }}" alt="LSTM Model" />
+  </article>
+</div>
+
+<button type="button" id="ai-launcher" aria-label="Open AI resume assistant" aria-controls="ai-panel" aria-expanded="false">🤖</button>
+<div id="ai-panel" class="ai-search-fixed" hidden>
+  <div class="ai-header"><h3>AI Resume Assistant</h3><button type="button" id="ai-close" aria-label="Close assistant">×</button></div>
+  <input type="file" id="resume-upload" accept=".pdf,.docx,.txt" hidden />
+  <button type="button" id="ai-upload-button" class="ai-upload-btn">📄 Upload Resume</button>
+  <div id="auto-load-status" class="upload-status" role="status"></div>
+  <div id="upload-status" class="upload-status" role="status"></div>
+  <label class="ai-search-label" for="profile-search">🤖 Ask about my profile:</label>
+  <form id="ai-question-form" class="ai-input-row">
+    <input type="text" id="profile-search" class="ai-search-input" placeholder="Skills? Fabric experience?" maxlength="1000" disabled />
+    <button type="submit" id="ai-send" disabled>Ask</button>
+  </form>
+  <div id="ai-answer" class="ai-answer" role="status" aria-live="polite"></div>
+  <p class="ai-note">Uploaded documents are sent to the resume API for processing. Avoid uploading sensitive documents.</p>
+</div>
 
 <script>
-const API_BASE = "https://srivathsa96-portfolio.hf.space";
+(function () {
+  const API_BASE = "https://srivathsa96-portfolio.hf.space";
+  const RESUME_PATH = "{{ '/blob/My_resume.pdf' | relative_url }}";
+  const byId = id => document.getElementById(id);
+  const panel = byId('ai-panel');
+  const launcher = byId('ai-launcher');
+  const searchInput = byId('profile-search');
+  const answerDiv = byId('ai-answer');
+  const uploadStatus = byId('upload-status');
+  const autoLoadStatus = byId('auto-load-status');
+  const resumeUpload = byId('resume-upload');
+  const uploadButton = byId('ai-upload-button');
+  const sendButton = byId('ai-send');
+  let resumeId = null;
+  let busy = false;
+  let attemptedAutoLoad = false;
 
-const searchInput = document.getElementById('profile-search');
-const answerDiv = document.getElementById('ai-answer');
-const uploadStatus = document.getElementById('upload-status');
-const autoLoadStatus = document.getElementById('auto-load-status');
-const resumeUpload = document.getElementById('resume-upload');
-
-const RESUME_PATH = "blob/My_resume.pdf";
-
-// Store the current resume session
-let resumeId = null;
-let isUploading = false;
-let isAsking = false;
-
-searchInput.disabled = true;
-searchInput.maxLength = 1000;
-
-
-// --------------------------------------------------
-// API response handling
-// --------------------------------------------------
-
-async function parseResponse(response) {
-
-    const data = await response.json();
-
+  function syncControls() {
+    searchInput.disabled = busy || !resumeId;
+    sendButton.disabled = busy || !resumeId;
+    resumeUpload.disabled = busy;
+    uploadButton.disabled = busy;
+  }
+  function setStatus(el, message, color) {
+    el.textContent = message;
+    el.style.color = color;
+  }
+  function showAnswer(message, type = '') {
+    answerDiv.className = 'ai-answer' + (type ? ' ai-' + type : '');
+    answerDiv.style.display = 'block';
+    answerDiv.textContent = message;
+  }
+  async function parseResponse(response) {
+    const text = await response.text();
+    let data;
+    try { data = JSON.parse(text); } catch (_) { data = {}; }
     if (!response.ok) {
-
-        let message = data.detail || data.error;
-
-        if (Array.isArray(message)) {
-            message = message.map(
-                item => item.msg
-            ).join(", ");
-        }
-
-        throw new Error(
-            message || `HTTP ${response.status}`
-        );
+      let message = data.detail || data.error || `HTTP ${response.status}`;
+      if (Array.isArray(message)) message = message.map(item => item.msg).join(', ');
+      const error = new Error(typeof message === 'string' ? message : JSON.stringify(message));
+      error.status = response.status;
+      throw error;
     }
-
     return data;
-}
-
-
-// --------------------------------------------------
-// Upload resume
-// --------------------------------------------------
-
-async function uploadResume(file, filename, statusDiv) {
-
+  }
+  async function uploadResume(file, filename, statusDiv) {
+    if (file.size > 5 * 1024 * 1024) throw new Error('Maximum file size is 5 MB');
     const formData = new FormData();
-
-    formData.append("file", file, filename);
-
-    const response = await fetch(
-        `${API_BASE}/upload-resume`,
-        {
-            method: "POST",
-            body: formData
-        }
-    );
-
-    const data = await parseResponse(response);
-
-    if (data.status !== "success" || !data.resume_id) {
-
-        throw new Error(
-            "Resume session ID was not returned"
-        );
-    }
-
-    // IMPORTANT: Store the resume ID
+    formData.append('file', file, filename);
+    const data = await parseResponse(await fetch(`${API_BASE}/upload-resume`, {method:'POST', body:formData}));
+    if (data.status !== 'success' || !data.resume_id) throw new Error('Resume session ID was not returned');
     resumeId = data.resume_id;
-
-    console.log("Resume session initialized");
-
-    statusDiv.textContent =
-        `✅ ${data.filename} loaded successfully!`;
-
-    statusDiv.style.color = "#28a745";
-}
-
-
-// --------------------------------------------------
-// Automatically load your portfolio resume
-// --------------------------------------------------
-
-async function autoLoadResume() {
-
-    if (isUploading || isAsking) return;
-
-    isUploading = true;
-
-    searchInput.disabled = true;
-    resumeUpload.disabled = true;
-
-    autoLoadStatus.style.display = "block";
-
-    autoLoadStatus.textContent =
-        "🔄 Loading portfolio resume...";
-
-    autoLoadStatus.style.color = "#0073b1";
-
+    setStatus(statusDiv, `✓ ${data.filename || filename} loaded successfully!`, '#218838');
+  }
+  async function autoLoadResume() {
+    if (busy || resumeId) return;
+    busy = true;
+    syncControls();
+    setStatus(autoLoadStatus, 'Loading portfolio resume…', '#0073b1');
     try {
-
-        const response = await fetch(RESUME_PATH);
-
-        if (!response.ok) {
-
-            throw new Error(
-                "Default resume file not found"
-            );
-        }
-
-        const blob = await response.blob();
-
-        await uploadResume(
-            blob,
-            "resume.pdf",
-            autoLoadStatus
-        );
-
-        uploadStatus.style.display = "none";
-
+      const response = await fetch(RESUME_PATH);
+      if (!response.ok) throw new Error('Default resume file not found');
+      await uploadResume(await response.blob(), 'My_resume.pdf', autoLoadStatus);
+      uploadStatus.textContent = '';
     } catch (error) {
-
-        console.error("Auto-load error:", error);
-
-        autoLoadStatus.textContent =
-            `❌ ${error.message}. Try manual upload.`;
-
-        autoLoadStatus.style.color = "#dc3545";
-
-    } finally {
-
-        isUploading = false;
-
-        resumeUpload.disabled = false;
-        searchInput.disabled = !resumeId;
+      setStatus(autoLoadStatus, `${error.message}. Please upload a resume manually.`, '#b42318');
+    } finally { busy = false; syncControls(); }
+  }
+  function setPanel(open) {
+    panel.hidden = !open;
+    launcher.setAttribute('aria-expanded', String(open));
+    launcher.setAttribute('aria-label', open ? 'Close AI resume assistant' : 'Open AI resume assistant');
+    if (open && !attemptedAutoLoad) {
+      attemptedAutoLoad = true;
+      autoLoadResume();
     }
-}
-
-window.addEventListener("load", autoLoadResume);
-
-
-// --------------------------------------------------
-// Manual resume upload
-// --------------------------------------------------
-
-resumeUpload.addEventListener(
-    "change",
-    async function(e) {
-
-        const file = e.target.files[0];
-
-        if (!file || isUploading || isAsking) return;
-
-        if (file.size > 5 * 1024 * 1024) {
-
-            uploadStatus.style.display = "block";
-
-            uploadStatus.textContent =
-                "❌ Maximum file size is 5 MB";
-
-            uploadStatus.style.color = "#dc3545";
-
-            resumeUpload.value = "";
-
-            return;
-        }
-
-        isUploading = true;
-
-        resumeId = null;
-
-        searchInput.disabled = true;
-        resumeUpload.disabled = true;
-
-        uploadStatus.style.display = "block";
-        autoLoadStatus.style.display = "none";
-        answerDiv.style.display = "none";
-
-        uploadStatus.textContent =
-            "📤 Uploading and processing resume...";
-
-        uploadStatus.style.color = "#0073b1";
-
-        try {
-
-            await uploadResume(
-                file,
-                file.name,
-                uploadStatus
-            );
-
-        } catch (error) {
-
-            console.error("Upload error:", error);
-
-            uploadStatus.textContent =
-                `❌ ${error.message}`;
-
-            uploadStatus.style.color = "#dc3545";
-
-        } finally {
-
-            isUploading = false;
-
-            resumeUpload.disabled = false;
-            resumeUpload.value = "";
-            searchInput.disabled = !resumeId;
-        }
+  }
+  launcher.addEventListener('click', () => setPanel(panel.hidden));
+  byId('ai-close').addEventListener('click', () => setPanel(false));
+  uploadButton.addEventListener('click', () => resumeUpload.click());
+  resumeUpload.addEventListener('change', async () => {
+    const file = resumeUpload.files[0];
+    if (!file || busy) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setStatus(uploadStatus, 'Maximum file size is 5 MB', '#b42318');
+      resumeUpload.value = '';
+      return;
     }
-);
-
-
-// --------------------------------------------------
-// Ask questions about the uploaded resume
-// --------------------------------------------------
-
-async function askProfile(question) {
-
+    busy = true;
+    resumeId = null;
+    syncControls();
+    autoLoadStatus.textContent = '';
+    answerDiv.style.display = 'none';
+    setStatus(uploadStatus, 'Uploading and processing resume…', '#0073b1');
+    try { await uploadResume(file, file.name, uploadStatus); }
+    catch (error) { setStatus(uploadStatus, error.message, '#b42318'); }
+    finally { busy = false; resumeUpload.value = ''; syncControls(); }
+  });
+  async function askProfile(question) {
     question = question.trim();
-
-    if (question.length < 3) return;
-
-    if (isAsking || isUploading) return;
-
-    if (!resumeId) {
-
-        answerDiv.style.display = "block";
-        answerDiv.className = "ai-answer ai-error";
-
-        answerDiv.textContent =
-            "❌ Please upload a resume first.";
-
-        return;
-    }
-
-    isAsking = true;
-
-    searchInput.disabled = true;
-    resumeUpload.disabled = true;
-
-    answerDiv.style.display = "block";
-    answerDiv.className = "ai-answer ai-loading";
-
-    answerDiv.textContent =
-        "🔍 Searching resume and generating answer...";
-
+    if (busy || !question) return;
+    if (!resumeId) { showAnswer('Please upload a resume first.', 'error'); return; }
+    busy = true;
+    syncControls();
+    showAnswer('Searching resume and generating answer…', 'loading');
     try {
-
-        const response = await fetch(
-            `${API_BASE}/ask`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                // IMPORTANT: Send both required fields
-                body: JSON.stringify({
-                    resume_id: resumeId,
-                    question: question
-                })
-            }
-        );
-
-        if (response.status === 404) {
-
-            resumeId = null;
-
-            throw new Error(
-                "Resume session expired. Please upload again."
-            );
-        }
-
-        const data = await parseResponse(response);
-
-        answerDiv.className = "ai-answer";
-
-        answerDiv.style.whiteSpace = "pre-wrap";
-
-        answerDiv.textContent =
-            `💡 ${data.answer}`;
-
+      const response = await fetch(`${API_BASE}/ask`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({resume_id: resumeId, question: question})
+      });
+      const data = await parseResponse(response);
+      showAnswer(data.answer == null ? 'No answer returned.' : String(data.answer));
     } catch (error) {
-
-        console.error("Q&A error:", error);
-
-        answerDiv.className = "ai-answer ai-error";
-
-        answerDiv.textContent =
-            `❌ ${error.message}`;
-
-    } finally {
-
-        isAsking = false;
-
-        searchInput.disabled = !resumeId;
-        resumeUpload.disabled = false;
-    }
-}
-
-
-// --------------------------------------------------
-// Submit question when Enter is pressed
-// --------------------------------------------------
-
-searchInput.addEventListener(
-    "keydown",
-    function(e) {
-
-        if (e.key === "Enter") {
-
-            e.preventDefault();
-
-            askProfile(this.value);
-        }
-    }
-);
-
-
-// --------------------------------------------------
-// Suggested questions
-// --------------------------------------------------
-
-searchInput.addEventListener(
-    "focus",
-    function() {
-
-        if (!this.value) {
-
-            this.placeholder =
-                "Ask a question and press Enter...";
-        }
-    }
-);
-
+      if (error.status === 404) {
+        resumeId = null;
+        showAnswer('Resume session expired. Please upload the resume again.', 'error');
+      } else { showAnswer(error.message, 'error'); }
+    } finally { busy = false; syncControls(); }
+  }
+  byId('ai-question-form').addEventListener('submit', event => {
+    event.preventDefault();
+    askProfile(searchInput.value);
+  });
+  syncControls();
+})();
 </script>
