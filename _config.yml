@@ -1,126 +1,308 @@
+
 title: Sai Srivathsa. B
 logo: /assets/img/my_pi.jpeg
 
 description: |
-  <style>
-    * { box-sizing: border-box; }
-    
-    .button-group {
-      display: block; 
-      width: 100%; 
-      max-width: 900px; 
-      margin: 0 auto;
-      max-height: 80vh;
-      overflow-y: auto;
-      padding-right: 15px;
-      scrollbar-width: thin;
-      scrollbar-color: #ccc transparent;
-    }
-    
-    /* Custom scrollbar */
-    .button-group::-webkit-scrollbar {
-      width: 8px;
-    }
-    .button-group::-webkit-scrollbar-track { background: transparent; }
-    .button-group::-webkit-scrollbar-thumb { 
-      background: #ccc; 
-      border-radius: 4px; 
-    }
-    .button-group::-webkit-scrollbar-thumb:hover { background: #999; }
 
+  <style>
+
+    /* ==========================================
+       GLOBAL WEBSITE LAYOUT
+    ========================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      padding: 30px;
+    }
+
+    .wrapper {
+      width: 95% !important;
+      max-width: 1500px !important;
+      margin: 0 auto;
+    }
+
+
+    /* ==========================================
+       EXPANDED PROFILE SIDEBAR
+    ========================================== */
+
+    header {
+      width: 420px !important;
+      position: static !important;
+      float: left;
+      padding-right: 20px;
+    }
+
+    header > img {
+      max-width: 270px;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .wrapper > section {
+      width: calc(100% - 460px) !important;
+      float: right;
+    }
+
+    footer {
+      position: static !important;
+      width: 420px !important;
+      clear: both;
+    }
+
+
+    /* ==========================================
+       PROFILE CONTENT CONTAINER
+    ========================================== */
+
+    .button-group {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      max-height: none !important;
+      overflow: visible !important;
+      padding-right: 0;
+    }
+
+    .button-group p {
+      line-height: 1.8 !important;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+
+    /* ==========================================
+       PROFILE AND SPACES BUTTONS
+    ========================================== */
 
     .portfolio-links {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap !important;
       width: 100%;
       justify-content: flex-start !important;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-top: 12px;
-      max-width: 900px;
-      margin: 0 auto;
+      margin-bottom: 25px;
     }
 
     .portfolio-link {
       background-color: #0073b1;
-      color: white;
-      padding: 8px 16px;
+      color: white !important;
+      padding: 10px 14px;
       border-radius: 8px;
       text-decoration: none;
       transition: all 0.3s ease;
       font-size: 13px;
       font-weight: 500;
-      white-space: nowrap;
+      white-space: normal !important;
       flex: 0 1 auto;
-      min-width: 90px;
-      max-width: 160px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      min-width: 100px;
+      max-width: none !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
       text-align: center;
+      line-height: 1.5;
       box-shadow: 0 3px 10px rgba(0,115,177,0.3);
     }
 
-    .portfolio-link.github { background-color: #333; box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
-    .portfolio-link.resume { background-color: #0073b1; }
-    .portfolio-link.huggingface { background-color: #ff7f00; box-shadow: 0 3px 10px rgba(255,127,0,0.4); }
+    .portfolio-link.github {
+      background-color: #333;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
 
-    .portfolio-link:hover { 
+    .portfolio-link.resume {
+      background-color: #0073b1;
+    }
+
+    .portfolio-link.huggingface {
+      background-color: #ff7f00;
+      box-shadow: 0 3px 10px rgba(255,127,0,0.4);
+    }
+
+    .portfolio-link:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(0,0,0,0.4) !important;
     }
-    .portfolio-link.github:hover { background-color: #555; }
-    .portfolio-link.resume:hover { background-color: #005582; }
-    .portfolio-link.huggingface:hover { background-color: #e06600; }
 
-    .profile-section { width: 100%; margin-bottom: 25px; }
-    .separator { color: #666; margin: 0 5px; font-weight: 300; }
-    .section-heading { 
-      margin-bottom: 8px; 
-      font-size: 16px; 
-      font-weight: 600; 
-      color: #333; 
-      max-width: 900px;
-      margin-left: auto;
-      margin-right: auto;
+    .portfolio-link.github:hover {
+      background-color: #555;
+    }
+
+    .portfolio-link.resume:hover {
+      background-color: #005582;
+    }
+
+    .portfolio-link.huggingface:hover {
+      background-color: #e06600;
+    }
+
+
+    /* ==========================================
+       PROFILE SECTION HEADINGS
+    ========================================== */
+
+    .profile-section {
+      width: 100%;
+      margin-bottom: 25px;
+    }
+
+    .separator {
+      display: none;
+    }
+
+    .section-heading {
+      margin-top: 20px;
+      margin-bottom: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+
+
+    /* ==========================================
+       TABLET AND MOBILE RESPONSIVENESS
+    ========================================== */
+
+    @media screen and (max-width: 1100px) {
+
+      body {
+        padding: 20px;
+      }
+
+      .wrapper {
+        width: 100% !important;
+      }
+
+      header,
+      .wrapper > section,
+      footer {
+        width: 100% !important;
+        float: none !important;
+        position: static !important;
+      }
+
+      header {
+        padding-right: 0;
+      }
+
+      .button-group {
+        max-width: 100%;
+      }
+
+    }
+
+    @media screen and (max-width: 480px) {
+
+      body {
+        padding: 15px;
+      }
+
+      header > img {
+        max-width: 220px;
+      }
+
+      .portfolio-links {
+        gap: 8px;
+      }
+
+      .portfolio-link {
+        min-width: 90px;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+
     }
 
   </style>
 
-  <!-- MAIN SCROLL CONTAINER -->
+
+  <!-- ==========================================
+       MAIN PROFILE CONTAINER
+  =========================================== -->
+
   <div class="button-group">
-    
-    <!-- INTRO - REDUCED TOP SPACING -->
-    <div style="max-width: 900px; margin: 10px auto 0; text-align: left;"> <!-- CHANGED: 40px → 10px -->
-      <h2 style="font-family: 'Arial Black', Gadget, sans-serif; color: #111121ff; margin-bottom: 15px;">
-        Hello there!, I'm Srivathsa 👋 
+
+    <!-- INTRODUCTION -->
+
+    <div style="width: 100%; margin: 10px auto 0; text-align: left;">
+
+      <h2 style="font-family: 'Arial Black', Gadget, sans-serif; color: #111121; margin-bottom: 18px; font-size: 24px; line-height: 1.4;">
+
+        Hello there!, I'm Srivathsa 👋
+
       </h2>
-      <p style="font-family: 'Georgia', serif; font-style: italic; font-size: 18px; margin-bottom: 12px; color: #555;">
+
+      <p style="font-family: 'Georgia', serif; font-style: italic; font-size: 18px; margin-bottom: 18px; color: #555;">
+
         🎓 Master of Science (Artificial Intelligence and Machine Learning) – Liverpool John Moores University (LJMU)
+
       </p>
-      <p style="font-family: Palatino, 'Palatino Linotype', serif; font-weight: bold; font-size: 15px; color: #041828ff; margin-bottom: 25px; line-height: 1.4;">
-        <img src="assets/img/databricks%20image.jpg" alt="Databricks Logo" width="22" style="vertical-align:middle" />
+
+      <p style="font-family: Palatino, 'Palatino Linotype', serif; font-weight: bold; font-size: 15px; color: #041828; margin-bottom: 25px;">
+
+        <img src="assets/img/databricks%20image.jpg" alt="Databricks Logo" width="22" style="vertical-align: middle;" />
+
         Databricks Certified Data Engineer Associate | Microsoft Fabric | AI & ML | LLMs | LangChain | Deep Learning | Computer Vision | MLOps | PySpark | SQL | Python | Azure | HL7 | FHIR |
+
       </p>
+
     </div>
 
-    <!-- PROFILE -->
-    <p class="section-heading"><strong>Profile</strong></p>
-    <div class="portfolio-links profile-section" style="margin: 10px auto 0;">
-      <a class="portfolio-link resume" href="blob/My_resume.pdf">Resume</a>
-      <span class="separator">|</span>
-      <a class="portfolio-link" href="https://www.linkedin.com/in/sai-s-28288a165">LinkedIn</a>
-      <span class="separator">|</span>
-      <a class="portfolio-link github" href="https://github.com/saisrivatsa123">GitHub</a>
-    </div>
 
-    <!-- SPACES -->
-    <p class="section-heading"><strong>Spaces</strong></p>
+    <!-- PROFILE LINKS -->
+
+    <p class="section-heading">
+      <strong>Profile</strong>
+    </p>
+
     <div class="portfolio-links profile-section">
-      <a class="portfolio-link huggingface" href="https://huggingface.co/spaces/srivathsa96/Gemini_chatbot">Gemini Chatbot</a>
-      <span class="separator">|</span>
-      <a class="portfolio-link huggingface" href="https://huggingface.co/spaces/srivathsa96/Ollama_operations">Ollama Operations</a>
-      <span class="separator">|</span>
-      <a class="portfolio-link huggingface" href="https://huggingface.co/spaces/srivathsa96/Langchain-QA-Chatbot-OpenAI">Langchain QA Chatbot</a>
+
+      <a class="portfolio-link resume"
+         href="blob/My_resume.pdf">
+         Resume
+      </a>
+
+      <a class="portfolio-link"
+         href="https://www.linkedin.com/in/sai-s-28288a165">
+         LinkedIn
+      </a>
+
+      <a class="portfolio-link github"
+         href="https://github.com/saisrivatsa123">
+         GitHub
+      </a>
+
+    </div>
+
+
+    <!-- HUGGING FACE SPACES -->
+
+    <p class="section-heading">
+      <strong>Spaces</strong>
+    </p>
+
+    <div class="portfolio-links profile-section">
+
+      <a class="portfolio-link huggingface"
+         href="https://huggingface.co/spaces/srivathsa96/Gemini_chatbot">
+         Gemini Chatbot
+      </a>
+
+      <a class="portfolio-link huggingface"
+         href="https://huggingface.co/spaces/srivathsa96/Ollama_operations">
+         Ollama Operations
+      </a>
+
+      <a class="portfolio-link huggingface"
+         href="https://huggingface.co/spaces/srivathsa96/Langchain-QA-Chatbot-OpenAI">
+         Langchain QA Chatbot
+      </a>
+
     </div>
 
   </div>
