@@ -11,8 +11,8 @@ title: Welcome
 .portfolio-project p { margin: 0 0 12px; }
 .portfolio-project img { width: 150px; max-width: 35%; height: auto; object-fit: contain; }
 .portfolio-project a { display: inline-block; background: #333; color: #fff; padding: 7px 12px; border-radius: 6px; text-decoration: none; }
-#ai-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 10000; width: 58px; height: 58px; border: 0; border-radius: 50%; background: #0073b1; color: white; font-size: 27px; cursor: pointer; box-shadow: 0 4px 18px #0003; }
-.ai-search-fixed { position: fixed; right: 20px; bottom: 90px; width: 380px; max-width: calc(100vw - 40px); max-height: calc(100vh - 110px); overflow-y: auto; box-sizing: border-box; z-index: 9999; background: white; color: #263746; border: 1px solid #0073b1; border-radius: 14px; padding: 16px; box-shadow: 0 8px 30px #0003; }
+#ai-launcher { position: fixed; right: max(25px, env(safe-area-inset-right)); bottom: max(25px, env(safe-area-inset-bottom)); z-index: 99999; width: 60px; height: 60px; display: grid; place-items: center; padding: 0; line-height: 1; border: 0; border-radius: 50%; background: #0073b1; color: white; font-size: 27px; cursor: pointer; box-shadow: 0 4px 18px #0003; }
+.ai-search-fixed { position: fixed; right: 25px; bottom: 100px; width: 380px; max-width: calc(100vw - 50px); max-height: calc(100vh - 125px); overflow-y: auto; box-sizing: border-box; z-index: 99998; background: white; color: #263746; border: 1px solid #0073b1; border-radius: 14px; padding: 16px; box-shadow: 0 8px 30px #0003; }
 .ai-search-fixed[hidden] { display: none !important; }
 .ai-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .ai-header h3 { margin: 0; color: #18334a; }
@@ -29,8 +29,8 @@ title: Welcome
 .ai-loading { color: #005b8c; }
 .ai-note { font-size: 11px; color: #566573; margin: 9px 0 0; }
 @media (max-width: 768px) {
-  .ai-search-fixed { right: 12px; bottom: 80px; width: calc(100vw - 24px); max-width: 400px; max-height: calc(100vh - 96px); }
-  #ai-launcher { right: 12px; bottom: 12px; }
+  .ai-search-fixed { right: 16px; bottom: 90px; width: calc(100vw - 32px); max-width: 400px; max-height: calc(100vh - 106px); }
+  #ai-launcher { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
   .portfolio-project { flex-direction: column; align-items: flex-start; }
   .portfolio-project img { width: 100%; max-width: 100%; max-height: 180px; }
 }
