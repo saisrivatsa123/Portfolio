@@ -51,7 +51,7 @@ title: Portfolio
     <img src="{{ '/assets/img/denoise.png' | relative_url }}" alt="Denoising Autoencoder" />
   </article>
   <article class="project-card legacy-project">
-    <div class="portfolio-project-info"><h3>LendingClub Case Study</h3><p>Machine learning for lending risk and default analysis.</p><a href="https://github.com/saisrivatsa123/LendingClubCaseStudy">View on GitHub</a></div>
+    <!-- <div class="portfolio-project-info"><h3>LendingClub Case Study</h3><p>Machine learning for lending risk and default analysis.</p><a href="https://github.com/saisrivatsa123/LendingClubCaseStudy">View on GitHub</a></div> -->
     <img src="{{ '/assets/img/Loan_image.png' | relative_url }}" alt="LendingClub Analysis" />
   </article>
   <article class="project-card legacy-project">
