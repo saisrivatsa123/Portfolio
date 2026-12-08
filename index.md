@@ -81,7 +81,8 @@ title: Portfolio
 
 <script>
 (function () {
-  const API_BASE = "https://srivathsa96-portfolio.hf.space";
+  // const API_BASE = "https://srivathsa96-portfolio.hf.space";
+  const API_BASE = "https://a11e-44-200-50-144.ngrok-free.app";
   const RESUME_PATH = "{{ '/blob/My_resume.pdf' | relative_url }}";
   const byId = id => document.getElementById(id);
   const panel = byId('ai-panel');
@@ -97,12 +98,26 @@ title: Portfolio
   let busy = false;
   let attemptedAutoLoad = false;
 
+
+  function getApiHeaders(isJson = false) {
+    const headers = {};
+    const hostname = new URL(API_BASE).hostname;
+    if (/(^|\.)ngrok(?:-free)?\.(app|dev|io)$/.test(hostname)) {
+      headers['ngrok-skip-browser-warning'] = 'true';
+    }
+    if (isJson) headers['Content-Type'] = 'application/json';
+    return headers;
+  }
+
   function syncControls() {
     searchInput.disabled = busy || !resumeId;
     sendButton.disabled = busy || !resumeId;
     resumeUpload.disabled = busy;
     uploadButton.disabled = busy;
   }
+
+
+  
   function setStatus(el, message, color) {
     el.textContent = message;
     el.style.color = color;
@@ -115,9 +130,15 @@ title: Portfolio
   async function parseResponse(response) {
     const text = await response.text();
     let data;
-    try { data = JSON.parse(text); } catch (_) { data = {}; }
+    try {
+      data = JSON.parse(text);
+    } catch (_) {
+      const error = new Error(`HTTP ${response.status}: API returned non-JSON content. Check the API URL, tunnel and server logs.`);
+      error.status = response.status;
+      throw error;
+    }
     if (!response.ok) {
-      let message = data.detail || data.error || `HTTP ${response.status}`;
+      let message = data?.detail || data?.error || `HTTP ${response.status}`;
       if (Array.isArray(message)) message = message.map(item => item.msg).join(', ');
       const error = new Error(typeof message === 'string' ? message : JSON.stringify(message));
       error.status = response.status;
@@ -129,7 +150,12 @@ title: Portfolio
     if (file.size > 5 * 1024 * 1024) throw new Error('Maximum file size is 5 MB');
     const formData = new FormData();
     formData.append('file', file, filename);
-    const data = await parseResponse(await fetch(`${API_BASE}/upload-resume`, {method:'POST', body:formData}));
+    const response = await fetch(`${API_BASE}/upload-resume`, {
+      method: 'POST',
+      headers: getApiHeaders(),
+      body: formData
+    });
+    const data = await parseResponse(response);
     if (data.status !== 'success' || !data.resume_id) throw new Error('Resume session ID was not returned');
     resumeId = data.resume_id;
     setStatus(statusDiv, `✓ ${data.filename || filename} loaded successfully!`, '#218838');
@@ -188,8 +214,11 @@ title: Portfolio
     try {
       const response = await fetch(`${API_BASE}/ask`, {
         method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({resume_id: resumeId, question: question})
+        headers: getApiHeaders(true),
+        body: JSON.stringify({
+          question: question,
+          resume_id: resumeId
+        })
       });
       const data = await parseResponse(response);
       showAnswer(data.answer == null ? 'No answer returned.' : String(data.answer));
