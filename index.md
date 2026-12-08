@@ -81,8 +81,7 @@ title: Portfolio
 
 <script>
 (function () {
-  // const API_BASE = "https://srivathsa96-portfolio.hf.space";
-  const API_BASE = "https://57ed-44-200-50-144.ngrok-free.app";
+  const API_BASE = "https://srivathsa96-portfolio.hf.space";
   const RESUME_PATH = "{{ '/blob/My_resume.pdf' | relative_url }}";
   const byId = id => document.getElementById(id);
   const panel = byId('ai-panel');
