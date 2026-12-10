@@ -4,7 +4,7 @@ title: Portfolio
 ---
 
 <a class="skip" href="#home">Skip to content</a>
-<nav class="nav" aria-label="Main navigation"><div class="shell nav-inner"><a class="brand" href="#home" aria-label="Srivathsa home">SB<span>.</span></a><div class="nav-links"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" type="button">◐</button></div></nav>
+<nav class="nav" aria-label="Main navigation"><div class="shell nav-inner"><a class="brand" href="#home" aria-label="Srivathsa home">🏠<span>.</span></a><div class="nav-links"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" type="button">◐</button></div></nav>
 <main class="shell" id="home">
 <div class="hero"><div><p class="eyebrow">Data Engineering · AI &amp; ML</p><h1>Hello, I'm Srivathsa.</h1><p class="lead">Building intelligent data systems and AI solutions.</p><p class="muted">Master of Science (Artificial Intelligence and Machine Learning) — Liverpool John Moores University (LJMU). Data engineer with an interest in scalable data platforms, applied machine learning and generative AI.</p><div class="actions"><a class="btn primary" href="{{ '/blob/My_resume.pdf' | relative_url }}" download>Download Resume</a><a class="btn" href="#projects">Explore Projects ↓</a></div></div><figure class="portrait"><img src="{{ '/assets/img/my_pi.jpeg' | relative_url }}" alt="Sai Srivathsa B" width="360" height="480"><figcaption>Sai Srivathsa. B · Data Engineering &amp; AI</figcaption></figure></div>
 <div class="stats"><div class="stat"><strong>M.Sc.</strong><span>AI &amp; Machine Learning · LJMU</span></div><div class="stat"><strong>Data Engineer</strong><span>Professional experience</span></div><div class="stat"><strong>3</strong><span>Professional certifications earned</span></div></div>
@@ -53,7 +53,7 @@ title: Portfolio
 <script>
 (function () {
   // const API_BASE = "https://srivathsa96-portfolio.hf.space";
-  const API_BASE = "https://4a64-44-215-70-213.ngrok-free.app";
+  const API_BASE = "https://9333-44-215-70-213.ngrok-free.app";
   const RESUME_PATH = "{{ '/blob/My_resume.pdf' | relative_url }}";
   const byId = id => document.getElementById(id);
   const panel = byId('ai-panel');
